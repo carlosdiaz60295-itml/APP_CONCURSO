@@ -26,8 +26,8 @@ import yfinance as yf
 # 0. CONFIGURACIÓN GENERAL DE LA PÁGINA
 # -----------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Fondo Cripto Defensivo · ITM 2026",
-    page_icon="📈",
+    page_title="Crypto Fund · ITM 2026",
+    page_icon="🪙",
     layout="wide",                 # ancho completo: mejor para monitor externo
     initial_sidebar_state="expanded",
 )
@@ -352,10 +352,33 @@ perfil = st.sidebar.radio(
 # =============================================================================
 # 6. CARGA DE DATOS
 # =============================================================================
-st.title("📈 Fondo Cripto Defensivo")
-st.caption("Capturamos el upside de las grandes criptos, pero salimos del mercado "
-           "cuando la volatilidad se dispara. Buscamos retornos similares a "
-           "buy-and-hold con la mitad del drawdown.")
+
+# -----------------------------------------------------------------------------
+# Cabecera del fondo (nombre + tagline + integrantes)
+# -----------------------------------------------------------------------------
+st.markdown(
+    """
+    <div style="text-align:center;padding:18px 0 6px 0;">
+      <div style="font-size:42px;font-weight:800;letter-spacing:0.5px;
+                  background:linear-gradient(90deg,#f59e0b,#ef4444);
+                  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+                  background-clip:text;">
+        🪙 CRYPTO FUND
+      </div>
+      <div style="font-size:18px;color:#94a3b8;font-style:italic;margin-top:2px;">
+        Capturamos las subidas, evitamos las caídas · Cripto inteligente con datos en vivo
+      </div>
+      <div style="font-size:13px;color:#64748b;margin-top:10px;">
+        Danna Alexandra Barrera  ·  Carlos Enrique Díaz  ·  Yised Melissa Valencia
+      </div>
+      <div style="font-size:11px;color:#64748b;margin-top:2px;letter-spacing:1px;">
+        VII CONCURSO DE ANALÍTICA FINANCIERA · ITM 2026
+      </div>
+    </div>
+    <hr style="margin-top:8px;margin-bottom:18px;border-color:#1e293b;">
+    """,
+    unsafe_allow_html=True,
+)
 
 if not simbolos:
     st.warning("👈 Selecciona al menos una criptomoneda en el panel izquierdo.")
